@@ -71,7 +71,7 @@ rag-sandbox/
 
 ## 環境
 
-- **実行環境**: devcontainer（CUDA 12.6 + Python 3.12）
+- **実行環境**: devcontainer（CUDA 12.9 + Python 3.12）
 - **パッケージ管理**: uv
 - **LLM**: Ollama（devcontainer 外で起動。`OLLAMA_HOST` 環境変数で接続先を設定）
 - **埋め込みモデル**: `cl-nagoya/ruri-v3-310m`
