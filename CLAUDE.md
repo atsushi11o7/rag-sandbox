@@ -4,13 +4,13 @@ RAG 技術を試すサンドボックス。各手法（ベクトル検索 / キ�
 
 ## 環境・依存管理
 
-- 実行環境は devcontainer（CUDA 12.6 + Python 3.12）。`requires-python = ">=3.12,<3.13"`。
+- 実行環境は devcontainer（CUDA 12.9 + Python 3.12）。`requires-python = ">=3.12,<3.13"`。
 - パッケージ管理は **uv**。`pip install` は使わず、依存の増減は次の手順で行う:
   - 追加: `uv add <pkg>`（dev 依存は `uv add --dev <pkg>`）
   - 削除: `uv remove <pkg>`
   - これらは `pyproject.toml` と `uv.lock` を自動更新する。手で `uv.lock` を編集しない。
 - `uv.lock` は **コミット対象**。再現性のため依存を変えたら必ず lock も一緒にコミットする。
-- torch は CUDA 12.6 wheel を `pytorch-cu126` index から取得する設定（`[tool.uv.sources]`）。バージョン変更時はこの制約を壊さない。
+- torch は CUDA 12.9 wheel を `pytorch-cu129` index から取得する設定（`[tool.uv.sources]`）。RTX 50 系（Blackwell, sm_120）は CUDA 12.8 以上の wheel が必須。バージョン変更時はこの制約を壊さない。
 - 依存解決は **linux + Python 3.12 に限定**（`[tool.uv] environments`）。CUDA wheel の都合なので、他プラットフォーム向けに環境を広げない。
 
 ### 主要ライブラリと役割

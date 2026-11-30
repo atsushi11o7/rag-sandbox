@@ -10,7 +10,7 @@ dependencies = [
     "pandas>=2.2",
     "scipy>=1.12",
     "scikit-learn>=1.5",
-    # PyTorch (CUDA 12.6 対応 wheel)
+    # PyTorch (CUDA 12.9 対応 wheel / RTX 50 系 sm_120 対応)
     "torch>=2.7",
     # Embedding / Reranker（ruri-v3 / 日本語 Reranker）
     "transformers>=4.44",
@@ -62,12 +62,12 @@ environments = [
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu126" },
+    { index = "pytorch-cu129" },
 ]
 
 [[tool.uv.index]]
-name = "pytorch-cu126"
-url = "https://download.pytorch.org/whl/cu126"
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
 explicit = true
 
 [tool.ruff]
